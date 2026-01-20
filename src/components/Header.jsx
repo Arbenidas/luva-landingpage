@@ -1,9 +1,11 @@
+import { Link, useLocation } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 
 export default function Header() {
     const headerRef = useRef(null)
     const [scrolled, setScrolled] = useState(false)
+    const location = useLocation()
 
     useEffect(() => {
         const handleScroll = () => {
@@ -23,6 +25,13 @@ export default function Header() {
         }
     }, [scrolled])
 
+    const navItems = [
+        { name: 'Productos', path: '/products' },
+        { name: 'Tecnología', path: '#' },
+        { name: 'Corporativo', path: '#' },
+        { name: 'Inversores', path: '#' }
+    ]
+
     return (
         <header
             ref={headerRef}
@@ -31,7 +40,7 @@ export default function Header() {
         >
             <div className="max-w-[1440px] mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
                 {/* Logo */}
-                <div className="flex items-center gap-3 text-white">
+                <Link to="/" className="flex items-center gap-3 text-white">
                     <div className="w-8 h-8 text-primary relative">
                         <div className="absolute inset-0 bg-primary/30 blur-lg rounded-full"></div>
                         <span
@@ -42,19 +51,23 @@ export default function Header() {
                         </span>
                     </div>
                     <h2 className="text-white text-3xl font-bold tracking-tight font-display">LUVA</h2>
-                </div>
+                </Link>
 
                 {/* Navigation */}
                 <nav className="hidden lg:flex items-center gap-8">
-                    {['Productos', 'Tecnología', 'Corporativo', 'Inversores'].map((item) => (
-                        <a
-                            key={item}
-                            href="#"
-                            className="text-gray-400 hover:text-white text-sm uppercase tracking-wider font-semibold transition-colors relative group"
+                    {navItems.map((item) => (
+                        <Link
+                            key={item.name}
+                            to={item.path}
+                            className={`text-sm uppercase tracking-wider font-semibold transition-colors relative group ${location.pathname === item.path ? 'text-white' : 'text-gray-400 hover:text-white'
+                                }`}
                         >
-                            {item}
-                            <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
-                        </a>
+                            {item.name}
+                            <span
+                                className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all ${location.pathname === item.path ? 'w-full' : 'w-0 group-hover:w-full'
+                                    }`}
+                            ></span>
+                        </Link>
                     ))}
                 </nav>
 
