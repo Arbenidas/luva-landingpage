@@ -54,7 +54,7 @@ export default function Hero() {
     return (
         <section
             ref={heroRef}
-            className="relative h-screen min-h-[700px] w-full flex flex-col items-center justify-center overflow-hidden pt-20"
+            className="relative h-screen min-h-[750px] w-full flex flex-col items-center justify-center overflow-hidden pt-20 pb-32"
         >
             {/* Background */}
             <div className="absolute inset-0 z-0">
