@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Custom Theme Configuration */
+@theme {
+  /* Colors */
+  --color-primary: #1152d4;
+  --color-primary-light: #3b76e8;
+  --color-primary-glow: #4cc9f0;
+  --color-background-light: #f6f6f8;
+  --color-background-dark: #0b0f15;
+  --color-surface-dark: #131b26;
+  --color-silver-accent: #282e39;
+
+  /* Fonts */
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Barlow", sans-serif;
+
+  /* Border Radius */
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Animations */
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 5px rgba(76, 201, 240, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(76, 201, 240, 0.6), 0 0 10px rgba(17, 82, 212, 0.4);
+  }
+}
+
+/* Base Styles */
+body {
+  font-family: "Barlow", sans-serif;
+  background-color: var(--color-background-dark);
+  color: #f3f4f6;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+/* Glassmorphism Effects */
+.glass-panel {
+  background: rgba(16, 22, 34, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.glass-button {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+.glass-icon-bg {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.neon-border {
+  box-shadow: 0 0 10px rgba(17, 82, 212, 0.3), inset 0 0 5px rgba(17, 82, 212, 0.1);
+  border-color: rgba(76, 201, 240, 0.3);
+}
+
+/* Card Gradient */
+.card-gradient {
+  background: linear-gradient(180deg, rgba(19, 27, 38, 0.8) 0%, rgba(11, 15, 21, 0.95) 100%);
+}
